@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Ads</title>
+    <style type="text/css">
+    body {
+        margin: 0;
+        max-width: 400px;
+        text-align: center;
+        margin: 0 auto;
+        background: #fe8c0b;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        font-family: 'Montserrat', sans-serif;
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .main-div {
+        margin: 0 auto;
+        position: relative;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .content-img {
+        position: absolute;
+        top: 9rem;
+        text-align: center;
+        left: 0;
+        right: 0;
+    }
+
+    .content-img .tab-win {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    .machine {
+        position: absolute;
+        top: 9.5rem;
+        max-width: 95%;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+    }
+
+    .spin {
+        position: absolute;
+        top: 22rem;
+        max-width: 100px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+    }
+
+    .slot-wrapper {
+        display: flex;
+        justify-content: space-around;
+        max-width: 70%;
+        margin: 1rem auto;
+        position: absolute;
+        top: 13.5rem;
+        left: 0;
+        right: 0;
+    }
+
+    .spin-div .slot-machine {
+        width: calc(100% / 3);
+    }
+
+    .slot-wrapper {
+        position: absolute;
+        top: 11rem;
+    }
+
+    .slot-machine {
+        width: 100px;
+        /* adjust width as needed */
+        height: 100px;
+        /* make this match your visible area */
+        overflow: hidden;
+        background: transparent;
+        border-radius: 10px;
+        position: relative;
+    }
+
+    .reel {
+        position: relative;
+        animation: none;
+    }
+
+    .reel img {
+        height: 100px;
+        width: 100%;
+        object-fit: contain;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @keyframes spin-loop {
+        0% {
+            transform: translateY(0);
+        }
+
+        100% {
+            transform: translateY(-900px);
+        }
+
+        /* 6 images x 150px */
+    }
+
+    .final-div {
+        display: block;
+        position: absolute;
+        top: 25%;
+        transform: translateY(9%);
+        opacity: 0;
+    }
+
+    .final-div.show {
+        display: block;
+        animation: bounceIn 0.8s ease forwards;
+    }
+
+    .slot-item {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @keyframes bounceIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.3);
+        }
+
+        50% {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        70% {
+            transform: scale(0.95);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .main-img img {
+        width: 100vw;
+        height: 100vh;
+    }
+    </style>
+</head>
+
+<body>
+    <div class="main-div">
+        <div class="main-img">
+            <img src="images/bg.png">
+        </div>
+        <div class="content-img" onclick="spinReels()">
+            <img src="images/tab-win.png" class="tab-win">
+            <img src="images/machine.png" class="machine">
+            <img src="images/button.png" class="spin" onclick="spinReels()">
+            <div class="slot-wrapper">
+                <div class="slot-machine">
+                    <div class="reel" id="reel1">
+                        <div class="slot-item"><img src="images/bike.png"></div>
+                        <div class="slot-item"><img src="images/2k-Bonus.png"></div>
+                        <div class="slot-item"><img src="images/car.png"></div>
+                        <div class="slot-item"><img src="images/bike.png"></div>
+                        <div class="slot-item"><img src="images/2k-Bonus.png"> <!-- stop here -->
+                        </div>
+                        <div class="slot-item"><img src="images/car.png"></div>
+                    </div>
+                </div>
+                <div class="slot-machine">
+                    <div class="reel" id="reel2">
+                        <div class="slot-item"><img src="images/2k-Bonus.png"></div>
+                        <div class="slot-item"><img src="images/bike.png"></div>
+                        <div class="slot-item"><img src="images/car.png"></div>
+                        <div class="slot-item"><img src="images/bike.png"></div>
+                        <div class="slot-item"><img src="images/2k-Bonus.png"> <!-- stop here -->
+                        </div>
+                        <div class="slot-item"><img src="images/car.png"></div>
+                    </div>
+                </div>
+                <div class="slot-machine">
+                    <div class="reel" id="reel3">
+                        <div class="slot-item"><img src="images/car.png"></div>
+                        <div class="slot-item"><img src="images/bike.png"></div>
+                        <div class="slot-item"><img src="images/2k-Bonus.png"></div>
+                        <div class="slot-item"><img src="images/bike.png"></div>
+                        <div class="slot-item"><img src="images/2k-Bonus.png"> <!-- stop here -->
+                        </div>
+                        <div class="slot-item"><img src="images/car.png"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="final-div" style="display:none">
+            <img src="images/2k-Bonus1.png">
+            <a href="https://rummycircle.onelink.me/Ujjb/n55ubzz3" target="_blank"><img src="images/CTA-Button.png"></a>
+        </div>
+    </div>
+</body>
+<script>
+let isSpinning = false;
+
+function spinReels() {
+    if (isSpinning) return; // prevent double click
+
+    isSpinning = true; // block clicks during spin
+
+    const reels = [
+        document.getElementById('reel1'),
+        document.getElementById('reel2'),
+        document.getElementById('reel3')
+    ];
+
+    const imageHeight = 80;
+    const stopIndexes = [1, 2, 4];
+    const spinDuration = 6000;
+
+    document.querySelector(".final-div").style.display = "none";
+    document.querySelector(".final-div").classList.remove("show");
+    document.querySelector(".content-img").style.display = "block";
+
+    reels.forEach(reel => {
+        reel.style.animation = 'spin-loop 2s linear infinite';
+        reel.style.transition = 'none';
+        reel.style.transform = 'translateY(0)';
+    });
+
+    setTimeout(() => {
+        reels.forEach((reel, i) => {
+            setTimeout(() => {
+                reel.style.animation = 'none';
+                reel.style.transition = 'transform 1s ease-out';
+                const stopIndex = stopIndexes[i];
+                const stopPosition = -(stopIndex * imageHeight);
+                reel.style.transform = `translateY(${stopPosition}px)`;
+
+                if (i === reels.length - 1) {
+                    // Immediately show final-div after last reel stops
+                    document.querySelector(".content-img").style.display = "none";
+                    const finalDiv = document.querySelector(".final-div");
+                    finalDiv.style.display = "block";
+                    setTimeout(() => {
+                        finalDiv.classList.add("show");
+                        isSpinning = false; // ✅ re-enable click after spin is done
+                    }, 50);
+                }
+            }, i * 500);
+        });
+    }, spinDuration);
+}
+</script>
+
+</html>
